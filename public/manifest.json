@@ -1,0 +1,16 @@
+{
+  "short_name": "KidsLearn",
+  "name": "Kids Learn & Handwriting Practice",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#EEF6FC",
+  "theme_color": "#FF6B8B",
+  "display": "standalone",
+  "orientation": "portrait"
+}

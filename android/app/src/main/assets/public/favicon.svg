@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B8B"/>
+      <stop offset="100%" stop-color="#FFA07A"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="28" fill="url(#bg)"/>
+  <circle cx="50" cy="50" r="38" fill="#FFFFFF" opacity="0.2"/>
+  <!-- Cute Star -->
+  <path d="M 50 20 L 59 38 L 79 41 L 64 55 L 68 75 L 50 65 L 32 75 L 36 55 L 21 41 L 41 38 Z" fill="url(#star)" stroke="#FF9800" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Cute Star Face -->
+  <circle cx="43" cy="48" r="3" fill="#3E2723"/>
+  <circle cx="57" cy="48" r="3" fill="#3E2723"/>
+  <circle cx="44" cy="47" r="1" fill="#FFFFFF"/>
+  <circle cx="58" cy="47" r="1" fill="#FFFFFF"/>
+  <path d="M 46 54 Q 50 59 54 54" stroke="#D84315" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Pencil -->
+  <g transform="translate(62, 58) rotate(45) scale(0.6)">
+    <polygon points="0,0 12,0 12,30 0,30" fill="#42A5F5"/>
+    <polygon points="0,0 6,-12 12,0" fill="#FFE082"/>
+    <polygon points="3,-6 6,-12 9,-6" fill="#212121"/>
+    <rect x="0" y="30" width="12" height="6" fill="#EF5350" rx="1"/>
+  </g>
+</svg>

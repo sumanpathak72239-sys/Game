@@ -1,0 +1,348 @@
+import { Poem } from '../../types';
+
+export const ALL_POEMS: Poem[] = [
+  // --- 10 HINDI PUBLIC DOMAIN / FOLK POEMS ---
+  {
+    id: 'hi_chanda_mama',
+    title: 'Chanda Mama',
+    titleHi: 'चंदा मामा दूर के',
+    lang: 'hi',
+    icon: '🌙',
+    color: '#8B5CF6',
+    bgGradient: 'from-indigo-600 to-purple-800',
+    description: 'A sweet traditional Hindi bedtime lullaby',
+    descriptionHi: 'चाँद और पुए की सबसे प्यारी लोरी',
+    lines: [
+      { textHi: 'चंदा मामा दूर के, पुए पकाएं बूर के।', durationMs: 4000 },
+      { textHi: 'आप खाएं थाली में, मुन्ने को दें प्याली में।', durationMs: 4000 },
+      { textHi: 'प्याली गई टूट, मुन्ना गया रूठ।', durationMs: 3800 },
+      { textHi: 'लाएंगे नई प्यालियाँ, बजा बजा के तालियाँ!', durationMs: 4200 },
+      { textHi: 'मुन्ने को मनाएंगे, हम माखन मलाई खाएंगे!', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'hi_machhli_jal',
+    title: 'Machhli Jal Ki Rani',
+    titleHi: 'मछली जल की रानी है',
+    lang: 'hi',
+    icon: '🐟',
+    color: '#06B6D4',
+    bgGradient: 'from-cyan-500 to-blue-700',
+    description: 'Classic rhyme about queen fish in water',
+    descriptionHi: 'जल की रानी प्यारी मछली',
+    lines: [
+      { textHi: 'मछली जल की रानी है, जीवन उसका पानी है।', durationMs: 4000 },
+      { textHi: 'हाथ लगाओ तो डर जाएगी, बाहर निकालो तो मर जाएगी।', durationMs: 4500 },
+      { textHi: 'पानी में डालो तो तैर जाएगी, सारा दाना खा जाएगी!', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'hi_titli_udi',
+    title: 'Titli Udi',
+    titleHi: 'तितली उड़ी बस पर चढ़ी',
+    lang: 'hi',
+    icon: '🦋',
+    color: '#EC4899',
+    bgGradient: 'from-pink-500 to-rose-700',
+    description: 'Funny adventure of a colorful butterfly',
+    descriptionHi: 'रंग-बिरंगी नटखट तितली की कहानी',
+    lines: [
+      { textHi: 'तितली उड़ी बस पर चढ़ी, सीट ना मिली तो रोने लगी।', durationMs: 4200 },
+      { textHi: 'ड्राइवर ने बोला आजा मेरे पास, तितली बोली ना बाबा ना!', durationMs: 4500 },
+      { textHi: 'मेरा घर है पास, उड़ गई आकाश!', durationMs: 3800 },
+    ]
+  },
+  {
+    id: 'hi_baarish_aayi',
+    title: 'Baarish Aayi',
+    titleHi: 'बारिश आई छम छम छम',
+    lang: 'hi',
+    icon: '🌧️',
+    color: '#3B82F6',
+    bgGradient: 'from-blue-500 to-indigo-700',
+    description: 'Joyful rain and umbrella rhyme',
+    descriptionHi: 'छतरी लेकर निकले हम',
+    lines: [
+      { textHi: 'बारिश आई छम छम छम, छाता लेकर निकले हम।', durationMs: 4000 },
+      { textHi: 'पैर फिसला गिर गए हम, नीचे छाता ऊपर हम!', durationMs: 4500 },
+      { textHi: 'हँसते-हँसते भीग गए हम, बारिश आई छम छम छम!', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'hi_bandar_mama',
+    title: 'Bandar Mama',
+    titleHi: 'बंदर मामा पहन पजामा',
+    lang: 'hi',
+    icon: '🐒',
+    color: '#F59E0B',
+    bgGradient: 'from-amber-500 to-orange-700',
+    description: 'Hilarious monkey getting ready for feast',
+    descriptionHi: 'दावत खाने चले बंदर मामा',
+    lines: [
+      { textHi: 'बंदर मामा पहन पजामा, दावत खाने आए।', durationMs: 4000 },
+      { textHi: 'ढीला कुर्ता, टोपी, जूता, पहन बहुत इतराए।', durationMs: 4200 },
+      { textHi: 'रसगुल्ले पर जी ललचाया, मुँह में रखा गरम-गरम,', durationMs: 4500 },
+      { textHi: 'जीभ जल गई लप-लप, बोले बंदर उफ़-उफ़-उफ़!', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'hi_haathi_raja',
+    title: 'Haathi Raja',
+    titleHi: 'हाथी राजा बहुत बड़े',
+    lang: 'hi',
+    icon: '🐘',
+    color: '#64748B',
+    bgGradient: 'from-slate-600 to-slate-800',
+    description: 'The mighty and kind elephant king',
+    descriptionHi: 'सूंड हिलाते कहाँ चले हाथी राजा',
+    lines: [
+      { textHi: 'हाथी राजा बहुत बड़े, सूंड हिलाकर कहाँ चले?', durationMs: 4000 },
+      { textHi: 'मेरे घर भी आओ ना, हलवा पूड़ी खाओ ना!', durationMs: 4200 },
+      { textHi: 'आओ बैठो कुर्सी पर, कुर्सी बोली चटर-पटर!', durationMs: 4200 },
+    ]
+  },
+  {
+    id: 'hi_nani_teri_morni',
+    title: 'Nani Teri Morni',
+    titleHi: 'नानी तेरी मोरनी को मोर ले गए',
+    lang: 'hi',
+    icon: '🦚',
+    color: '#10B981',
+    bgGradient: 'from-emerald-500 to-teal-700',
+    description: 'Charming traditional peacock song',
+    descriptionHi: 'बाकी जो बचा था काले चोर ले गए',
+    lines: [
+      { textHi: 'नानी तेरी मोरनी को मोर ले गए,', durationMs: 3800 },
+      { textHi: 'बाकी जो बचा था काले चोर ले गए।', durationMs: 3800 },
+      { textHi: 'खाके पीके मोटे होके चोर बैठे रेल में,', durationMs: 4200 },
+      { textHi: 'चोरों वाला डिब्बा पहुँचा सीधा जेल में!', durationMs: 4500 },
+      { textHi: 'अच्छी नानी प्यारी नानी रुसा-रुसी छोड़ दे,', durationMs: 4200 },
+      { textHi: 'जल्दी से एक पैसा दे दे, तू कंजूसी छोड़ दे!', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'hi_suraj_nikla',
+    title: 'Suraj Nikla',
+    titleHi: 'सूरज निकला मिटा अंधेरा',
+    lang: 'hi',
+    icon: '☀️',
+    color: '#EA580C',
+    bgGradient: 'from-yellow-500 to-red-600',
+    description: 'Bright morning sunrise poem',
+    descriptionHi: 'देखो बच्चों हुआ सवेरा',
+    lines: [
+      { textHi: 'सूरज निकला मिटा अंधेरा, देखो बच्चों हुआ सवेरा।', durationMs: 4200 },
+      { textHi: 'आया मीठी हवा का फेरा, चिड़ियों ने है छोड़ा बसेरा।', durationMs: 4500 },
+      { textHi: 'जागो बच्चों अब मत सोओ, इतना सुंदर समय न खोओ!', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'hi_ek_do_teen',
+    title: 'Ek Do Teen Chaar',
+    titleHi: 'एक दो तीन चार, आओ करें प्यार',
+    lang: 'hi',
+    icon: '🔢',
+    color: '#14B8A6',
+    bgGradient: 'from-teal-500 to-cyan-700',
+    description: 'Fun counting and friendship rhyme',
+    descriptionHi: 'संख्याओं के साथ प्यार भरी कविता',
+    lines: [
+      { textHi: 'एक, दो, तीन, चार, आओ करें सबसे प्यार।', durationMs: 4000 },
+      { textHi: 'पाँच, छह, सात, आठ, रोज़ पढ़ें हम अपना पाठ।', durationMs: 4200 },
+      { textHi: 'नौ और दस हो गए पूरे, काम न छोड़ें कभी अधूरे!', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'hi_gol_gol_paani',
+    title: 'Gol Gol Paani',
+    titleHi: 'गोल गोल पानी, ये है मेरी नानी',
+    lang: 'hi',
+    icon: '👵',
+    color: '#F43F5E',
+    bgGradient: 'from-rose-500 to-purple-700',
+    description: 'Playful circular nursery rhyme',
+    descriptionHi: 'मज़ेदार बाल कविता',
+    lines: [
+      { textHi: 'गोल गोल पानी, मम्मी मेरी रानी।', durationMs: 3800 },
+      { textHi: 'पापा मेरे राजा, फल खाओ ताज़ा।', durationMs: 3800 },
+      { textHi: 'दादी मेरी प्यारी, दुनिया में सबसे न्यारी!', durationMs: 4200 },
+    ]
+  },
+
+  // --- 10 ENGLISH PUBLIC DOMAIN RHYMES ---
+  {
+    id: 'en_twinkle',
+    title: 'Twinkle Twinkle',
+    titleHi: 'ट्विंकल ट्विंकल लिटिल स्टार',
+    lang: 'en',
+    icon: '⭐',
+    color: '#F59E0B',
+    bgGradient: 'from-slate-800 to-indigo-900',
+    description: 'Classic star bedtime rhyme',
+    descriptionHi: 'रात के चमकते तारे की कविता',
+    lines: [
+      { textEn: 'Twinkle, twinkle, little star,', durationMs: 3500 },
+      { textEn: 'How I wonder what you are!', durationMs: 3500 },
+      { textEn: 'Up above the world so high,', durationMs: 3500 },
+      { textEn: 'Like a diamond in the sky.', durationMs: 3800 },
+      { textEn: 'Twinkle, twinkle, little star,', durationMs: 3500 },
+      { textEn: 'How I wonder what you are!', durationMs: 3500 },
+    ]
+  },
+  {
+    id: 'en_baa_baa',
+    title: 'Baa Baa Black Sheep',
+    titleHi: 'बा बा ब्लैक शीप',
+    lang: 'en',
+    icon: '🐑',
+    color: '#475569',
+    bgGradient: 'from-slate-700 to-slate-900',
+    description: 'Famous nursery rhyme about wool',
+    descriptionHi: 'ऊन देने वाली काली भेड़',
+    lines: [
+      { textEn: 'Baa, baa, black sheep, have you any wool?', durationMs: 4000 },
+      { textEn: 'Yes, sir, yes, sir, three bags full!', durationMs: 3800 },
+      { textEn: 'One for the master, and one for the dame,', durationMs: 4000 },
+      { textEn: 'And one for the little boy who lives down the lane.', durationMs: 4500 },
+    ]
+  },
+  {
+    id: 'en_humpty_dumpty',
+    title: 'Humpty Dumpty',
+    titleHi: 'हम्पटी डम्पटी सैट ऑन अ वॉल',
+    lang: 'en',
+    icon: '🥚',
+    color: '#EF4444',
+    bgGradient: 'from-red-500 to-amber-700',
+    description: 'Humpty Dumpty sat on a wall',
+    descriptionHi: 'दीवार पर बैठा हम्पटी डम्पटी',
+    lines: [
+      { textEn: 'Humpty Dumpty sat on a wall,', durationMs: 3500 },
+      { textEn: 'Humpty Dumpty had a great fall.', durationMs: 3800 },
+      { textEn: "All the king's horses and all the king's men,", durationMs: 4200 },
+      { textEn: "Couldn't put Humpty together again!", durationMs: 4200 },
+    ]
+  },
+  {
+    id: 'en_row_boat',
+    title: 'Row Row Row Your Boat',
+    titleHi: 'रो रो रो योर बोट',
+    lang: 'en',
+    icon: '🚣',
+    color: '#0284C7',
+    bgGradient: 'from-sky-500 to-blue-800',
+    description: 'Gently down the stream',
+    descriptionHi: 'नाव चलाओ मस्तानी',
+    lines: [
+      { textEn: 'Row, row, row your boat,', durationMs: 3200 },
+      { textEn: 'Gently down the stream.', durationMs: 3200 },
+      { textEn: 'Merrily, merrily, merrily, merrily,', durationMs: 3800 },
+      { textEn: 'Life is but a dream!', durationMs: 3500 },
+    ]
+  },
+  {
+    id: 'en_hickory_dickory',
+    title: 'Hickory Dickory Dock',
+    titleHi: 'हिकरी डिकरी डॉक',
+    lang: 'en',
+    icon: '🐭',
+    color: '#8B5CF6',
+    bgGradient: 'from-purple-600 to-indigo-800',
+    description: 'The mouse ran up the clock',
+    descriptionHi: 'घड़ी पर दौड़ा चूहा',
+    lines: [
+      { textEn: 'Hickory, dickory, dock,', durationMs: 3200 },
+      { textEn: 'The mouse ran up the clock.', durationMs: 3500 },
+      { textEn: 'The clock struck one, the mouse ran down,', durationMs: 4200 },
+      { textEn: 'Hickory, dickory, dock!', durationMs: 3200 },
+    ]
+  },
+  {
+    id: 'en_jack_and_jill',
+    title: 'Jack and Jill',
+    titleHi: 'जैक एंड जिल',
+    lang: 'en',
+    icon: '🪣',
+    color: '#10B981',
+    bgGradient: 'from-emerald-500 to-teal-800',
+    description: 'Went up the hill to fetch a pail of water',
+    descriptionHi: 'पहाड़ी पर चढ़े पानी लाने',
+    lines: [
+      { textEn: 'Jack and Jill went up the hill,', durationMs: 3800 },
+      { textEn: 'To fetch a pail of water.', durationMs: 3500 },
+      { textEn: 'Jack fell down and broke his crown,', durationMs: 4000 },
+      { textEn: 'And Jill came tumbling after!', durationMs: 4000 },
+    ]
+  },
+  {
+    id: 'en_johny_johny',
+    title: 'Johny Johny Yes Papa',
+    titleHi: 'जॉनी जॉनी यस पापा',
+    lang: 'en',
+    icon: '🍬',
+    color: '#F97316',
+    bgGradient: 'from-orange-500 to-rose-600',
+    description: 'Eating sugar? No papa!',
+    descriptionHi: 'मीठी चीनी खाने का मज़ा',
+    lines: [
+      { textEn: 'Johny, Johny, Yes, Papa?', durationMs: 3500 },
+      { textEn: 'Eating sugar? No, Papa.', durationMs: 3500 },
+      { textEn: 'Telling lies? No, Papa.', durationMs: 3500 },
+      { textEn: 'Open your mouth, Ha! Ha! Ha!', durationMs: 3800 },
+    ]
+  },
+  {
+    id: 'en_rain_rain',
+    title: 'Rain Rain Go Away',
+    titleHi: 'रेन रेन गो अवे',
+    lang: 'en',
+    icon: '☂️',
+    color: '#06B6D4',
+    bgGradient: 'from-cyan-500 to-blue-700',
+    description: 'Come again another day',
+    descriptionHi: 'छोटे बच्चे खेलना चाहते हैं',
+    lines: [
+      { textEn: 'Rain, rain, go away,', durationMs: 3200 },
+      { textEn: 'Come again another day.', durationMs: 3500 },
+      { textEn: 'Little children want to play,', durationMs: 3800 },
+      { textEn: 'Rain, rain, go away!', durationMs: 3200 },
+    ]
+  },
+  {
+    id: 'en_wheels_bus',
+    title: 'The Wheels on the Bus',
+    titleHi: 'द व्हील्स ऑन द बस',
+    lang: 'en',
+    icon: '🚌',
+    color: '#EAB308',
+    bgGradient: 'from-yellow-400 to-amber-600',
+    description: 'Go round and round all through the town',
+    descriptionHi: 'बस के पहिये घूमे गोल गोल',
+    lines: [
+      { textEn: 'The wheels on the bus go round and round,', durationMs: 4000 },
+      { textEn: 'Round and round, round and round.', durationMs: 3800 },
+      { textEn: 'The wheels on the bus go round and round,', durationMs: 4000 },
+      { textEn: 'All through the town!', durationMs: 3200 },
+      { textEn: 'The horn on the bus goes beep, beep, beep,', durationMs: 4000 },
+      { textEn: 'All through the town!', durationMs: 3200 },
+    ]
+  },
+  {
+    id: 'en_old_macdonald',
+    title: 'Old MacDonald Had a Farm',
+    titleHi: 'ओल्ड मैकडोनाल्ड हैड अ फ़ार्म',
+    lang: 'en',
+    icon: '🚜',
+    color: '#16A34A',
+    bgGradient: 'from-green-500 to-emerald-700',
+    description: 'E-I-E-I-O with cheerful farm animals',
+    descriptionHi: 'खेत के प्यारे जानवर',
+    lines: [
+      { textEn: 'Old MacDonald had a farm, E-I-E-I-O!', durationMs: 4200 },
+      { textEn: 'And on that farm he had some chicks, E-I-E-I-O!', durationMs: 4500 },
+      { textEn: 'With a cluck-cluck here and a cluck-cluck there,', durationMs: 4200 },
+      { textEn: 'Everywhere a cluck-cluck!', durationMs: 3500 },
+      { textEn: 'Old MacDonald had a farm, E-I-E-I-O!', durationMs: 4200 },
+    ]
+  }
+];
