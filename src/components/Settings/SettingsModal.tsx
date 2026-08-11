@@ -236,11 +236,12 @@ export const SettingsModal: React.FC = () => {
           <p className="text-[11px] font-bold text-slate-400">संस्करण 1.0.1 (Latest Offline Android APK)</p>
           
           <a
-            href="/KidsLearn-Latest.apk"
-            download="KidsLearn-Latest.apk"
+            href="/download.html"
+            target="_blank"
+            rel="noreferrer"
             className="mt-2 w-full py-3.5 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-black rounded-2xl text-xs shadow-kid flex items-center justify-center gap-2 active:scale-95 transition"
           >
-            <span>📥 नया Android APK डाउनलोड करें (Latest v1.0.1 .apk)</span>
+            <span>📥 नया Android APK डाउनलोड करें (Direct Download)</span>
           </a>
 
           <p className="text-[10px] text-slate-400 mt-1">

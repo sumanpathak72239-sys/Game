@@ -107,10 +107,11 @@ export const Home: React.FC = () => {
           <div className="flex items-center gap-2">
             {/* Download APK Link */}
             <a
-              href="/KidsLearn-Latest.apk"
-              download="KidsLearn-Latest.apk"
+              href="/download.html"
+              target="_blank"
+              rel="noreferrer"
               className="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 px-2.5 py-1.5 rounded-2xl font-black text-xs flex items-center gap-1 shadow-sm transition active:scale-95"
-              title="Download Android APK (Latest v1.0.1)"
+              title="Download Android APK"
             >
               <span>📥 APK</span>
             </a>
