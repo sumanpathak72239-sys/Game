@@ -614,6 +614,7 @@
     $("#finishOverlay").classList.remove("is-visible");
     $("#finishOverlay").setAttribute("aria-hidden", "true");
     $("#driveHud").classList.add("is-visible");
+    $("#touchControls").classList.add("is-visible");
     $("#pauseButton").classList.add("is-visible");
     initAudio();
     showToast(drivingMode === "time" ? "TIME ATTACK STARTED // 3 LAPS" : "FREE DRIVE // NO LIMITS");
@@ -628,6 +629,7 @@
     $("#pauseOverlay").classList.remove("is-visible");
     $("#finishOverlay").classList.remove("is-visible");
     $("#driveHud").classList.remove("is-visible");
+    $("#touchControls").classList.remove("is-visible");
     $("#pauseButton").classList.remove("is-visible");
     resetCar(false);
     updateAudio();
@@ -659,6 +661,7 @@
     $("#finishDrift").textContent = Math.floor(game.driftScore).toLocaleString();
     $("#finishOverlay").classList.add("is-visible");
     $("#finishOverlay").setAttribute("aria-hidden", "false");
+    $("#touchControls").classList.remove("is-visible");
     $("#pauseButton").classList.remove("is-visible");
     updateProgressUi();
     updateAudio();

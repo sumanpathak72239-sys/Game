@@ -194,9 +194,9 @@ kbd { min-width: 19px; height: 19px; padding: 0 5px; border: 1px solid rgba(255,
 .finish-results b { font: 700 17px var(--font-display); }
 .toast { position: absolute; left: 50%; bottom: 82px; transform: translate(-50%, 15px); background: rgba(10,13,16,.92); border: 1px solid rgba(223,255,47,.28); color: #dce0dc; padding: 10px 17px; opacity: 0; pointer-events: none; transition: .25s; font: 600 8px var(--font-body); letter-spacing: .12em; }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.touch-controls { display: none; position: absolute; inset: auto 20px 20px; justify-content: space-between; pointer-events: none; }
+.touch-controls { display: none; position: absolute; z-index: 14; inset: auto 20px calc(20px + env(safe-area-inset-bottom)); justify-content: space-between; pointer-events: none; }
 .touch-controls > div { display: flex; gap: 9px; pointer-events: auto; }
-.touch-controls button { width: 62px; height: 62px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; background: rgba(8,10,13,.55); backdrop-filter: blur(6px); font: 500 35px var(--font-display); touch-action: none; }
+.touch-controls button { width: 64px; height: 64px; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; background: rgba(8,10,13,.78); box-shadow: 0 7px 22px rgba(0,0,0,.42); backdrop-filter: blur(8px); font: 500 35px var(--font-display); touch-action: none; }
 .touch-controls button.is-pressed { color: #111407; background: var(--acid); }
 .touch-pedals button span { font: 700 8px var(--font-body); letter-spacing: .1em; }
 .touch-pedals .throttle { border-color: rgba(223,255,47,.55); color: var(--acid); }
@@ -360,6 +360,7 @@ kbd { min-width: 19px; height: 19px; padding: 0 5px; border: 1px solid rgba(255,
   .nav-button { flex: 1; max-width: 180px; min-width: 0; }
   .top-actions .driver-level, .top-actions .profile-orb { display: none; }
   .main-shell { padding-bottom: 58px; background: var(--bg); }
+  .touch-controls { bottom: calc(76px + env(safe-area-inset-bottom)); }
   .garage-view.is-active { grid-template-columns: 1fr 350px; }
   .garage-heading h1 { font-size: 42px; }
   .dyno-card { left: 20px; right: 20px; }
@@ -400,9 +401,10 @@ kbd { min-width: 19px; height: 19px; padding: 0 5px; border: 1px solid rgba(255,
   .hud-top-left { left: 16px; top: 15px; }
   .hud-top-left h2 { font-size: 22px; }
   .minimap-wrap { display: none; }
-  .telemetry-panel { left: 15px; bottom: 90px; transform: scale(.82); transform-origin: left bottom; }
+  .telemetry-panel { left: 50%; bottom: 157px; transform: translateX(-50%) scale(.68); transform-origin: center bottom; }
   .pause-button { right: 15px; top: 15px; }
-  .touch-controls { display: flex; }
+  .touch-controls { inset: auto 18px calc(76px + env(safe-area-inset-bottom)); }
+  .touch-controls.is-visible { display: flex; }
   .touch-controls + .pause-button { top: 15px; }
   .drift-score { right: 16px; top: 60px; }
 }
@@ -427,8 +429,10 @@ kbd { min-width: 19px; height: 19px; padding: 0 5px; border: 1px solid rgba(255,
 }
 
 @media (pointer: coarse) and (orientation: landscape) {
-  .touch-controls { display: flex; }
+  .touch-controls.is-visible { display: flex; }
   .control-hint { display: none; }
+  .telemetry-panel { left: 50%; bottom: 145px; transform: translateX(-50%) scale(.62); transform-origin: center bottom; }
+  .minimap-wrap { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
