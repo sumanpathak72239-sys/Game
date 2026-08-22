@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b0f" />
+  <meta name="description" content="Apex Drive — a customizable browser car simulator with ten unique maps." />
+  <title>APEX//DRIVE — Car Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" type="button" data-view-target="drive" aria-label="Apex Drive home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 38 38" fill="none"><path d="M5 28 17.3 6h7.1L34 28h-7.4l-2-5.2H14.1L11.2 28H5Z" fill="currentColor"/><path d="m17.2 17.1 3.4-6.2 2.2 6.2h-5.6Z" fill="#090b0f"/></svg>
+        </span>
+        <span><b>APEX</b><i>//</i>DRIVE<small>SIMULATION</small></span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-button is-active" type="button" data-view-target="drive">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5h14M6.2 16.5l.7 2.3M17.8 16.5l-.7 2.3M7 16.5l1-4.3c.2-.8.9-1.4 1.8-1.4h4.4c.9 0 1.6.6 1.8 1.4l1 4.3M8.6 13.6h6.8M7 16.5v2.2M17 16.5v2.2"/></svg>
+          <span>DRIVE</span>
+        </button>
+        <button class="nav-button" type="button" data-view-target="garage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 6.1a4 4 0 0 0-5 5l-5.3 5.3a1.5 1.5 0 0 0 2.1 2.1l5.3-5.3a4 4 0 0 0 5-5l-2.4 2.4-2.1-2.1 2.4-2.4Z"/></svg>
+          <span>GARAGE</span>
+          <em id="modCountBadge">18 MODS</em>
+        </button>
+        <button class="nav-button" type="button" data-view-target="maps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 6.2 5-2.2 7 2.2 5-2.2v13.8l-5 2.2-7-2.2-5 2.2V6.2Zm5-2.2v13.8m7-11.6V20"/></svg>
+          <span>MAPS</span>
+          <em>10</em>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="driver-level" title="Driver level">
+          <span>LVL</span><b id="driverLevel">08</b>
+          <div><i id="xpBar"></i></div>
+        </div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="Toggle engine sound" aria-pressed="true">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Zm11-1.5a5 5 0 0 1 0 7M17.5 6a9 9 0 0 1 0 12"/></svg>
+          <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Zm11-1 5 5m0-5-5 5"/></svg>
+        </button>
+        <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg>
+        </button>
+        <div class="profile-orb" aria-label="Driver profile">AP<span></span></div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <section class="app-view drive-view is-active" id="driveView" data-view="drive" aria-label="Drive simulator">
+        <div class="game-stage" id="gameStage">
+          <canvas id="gameCanvas" aria-label="Top-down car driving simulator"></canvas>
+          <div class="game-shade" aria-hidden="true"></div>
+          <div class="scan-lines" aria-hidden="true"></div>
+
+          <div class="drive-hud" id="driveHud">
+            <div class="hud-top-left">
+              <div class="eyebrow"><span class="live-dot"></span><span id="driveModeLabel">TIME ATTACK</span></div>
+              <h2 id="hudMapName">METRO PULSE</h2>
+              <p><span id="hudMapRegion">TOKYO // NIGHT</span><i></i><span id="hudWeather">CLEAR</span></p>
+            </div>
+
+            <div class="hud-top-center" id="wrongWayAlert">
+              <svg viewBox="0 0 24 24"><path d="m7 14 5-5 5 5M12 9v10"/></svg>
+              WRONG WAY
+            </div>
+
+            <div class="hud-top-right">
+              <div class="timing-card">
+                <span>CURRENT</span><b id="currentTime">00:00.000</b>
+              </div>
+              <div class="timing-card subdued">
+                <span>BEST LAP</span><b id="bestTime">--:--.---</b>
+              </div>
+            </div>
+
+            <div class="minimap-wrap">
+              <div class="minimap-title"><span>ROUTE</span><b id="lapCounter">LAP 1 / 3</b></div>
+              <canvas id="minimapCanvas" width="220" height="150"></canvas>
+              <div class="surface-indicator"><span id="surfaceDot"></span><b id="surfaceLabel">ASPHALT</b></div>
+            </div>
+
+            <div class="telemetry-panel">
+              <div class="gear-block"><span>GEAR</span><b id="gearValue">N</b></div>
+              <div class="speed-block"><div><b id="speedValue">000</b><span>KM/H</span></div></div>
+              <div class="rpm-block">
+                <div class="rpm-label"><span>RPM ×1000</span><b id="rpmValue">0.8</b></div>
+                <div class="rpm-track" id="rpmTrack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span id="rpmFill"></span></div>
+              </div>
+              <div class="assist-row">
+                <span id="absAssist" class="is-on">ABS</span>
+                <span id="tcsAssist" class="is-on">TCS</span>
+                <span id="escAssist" class="is-on">ESC</span>
+              </div>
+            </div>
+
+            <div class="nitro-meter">
+              <div class="nitro-copy"><span>N<sub>2</sub>O</span><b id="nitroPercent">100%</b></div>
+              <div class="nitro-track"><i id="nitroFill"></i></div>
+              <small>HOLD SHIFT</small>
+            </div>
+
+            <div class="drift-score" id="driftScore">
+              <span>DRIFT</span><b>+0</b><small>x1.0</small>
+            </div>
+
+            <div class="control-hint">
+              <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span></div>
+              <i></i>
+              <div><kbd>SPACE</kbd><span>HANDBRAKE</span></div>
+              <i></i>
+              <div><kbd>R</kbd><span>RESET</span></div>
+            </div>
+          </div>
+
+          <div class="start-overlay" id="startOverlay">
+            <div class="start-panel">
+              <div class="start-kicker"><span>SELECTED ROUTE</span><b id="startMapIndex">01 / 10</b></div>
+              <h1 id="startMapName">METRO<br><em>PULSE</em></h1>
+              <p id="startMapDescription">Thread the neon arteries of a city that never slows down.</p>
+              <div class="route-specs">
+                <div><span>LENGTH</span><b id="startLength">4.8 KM</b></div>
+                <div><span>WEATHER</span><b id="startWeather">CLEAR</b></div>
+                <div><span>GRIP</span><b id="startGrip">HIGH</b></div>
+              </div>
+              <div class="mode-selector" role="group" aria-label="Driving mode">
+                <button class="is-active" type="button" data-mode="time">TIME ATTACK<small>3 LAPS</small></button>
+                <button type="button" data-mode="free">FREE DRIVE<small>NO LIMIT</small></button>
+              </div>
+              <button class="primary-cta" id="startDriveButton" type="button">
+                <span>START ENGINE</span>
+                <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+              <button class="text-button" type="button" data-view-target="maps">CHOOSE ANOTHER MAP <span>→</span></button>
+            </div>
+            <div class="build-chip">
+              <span>ACTIVE BUILD</span>
+              <b id="activeBuildName">STREET SPEC</b>
+              <div><i id="startPowerBar"></i></div>
+              <small><span id="startHp">518 HP</span><span id="startClass">A 742</span></small>
+            </div>
+          </div>
+
+          <div class="pause-overlay" id="pauseOverlay" aria-hidden="true">
+            <div class="pause-panel">
+              <span>SIMULATION PAUSED</span>
+              <h2>TAKE A BREATH.</h2>
+              <button class="primary-cta" id="resumeButton" type="button">RESUME DRIVE</button>
+              <button class="panel-button" id="restartButton" type="button">RESTART RUN</button>
+              <button class="text-button" type="button" data-view-target="garage">RETURN TO GARAGE</button>
+            </div>
+          </div>
+
+          <div class="finish-overlay" id="finishOverlay" aria-hidden="true">
+            <div class="finish-panel">
+              <div class="finish-icon">✓</div>
+              <span>SESSION COMPLETE</span>
+              <h2 id="finishTitle">NEW PERSONAL BEST</h2>
+              <div class="finish-time"><span>TOTAL TIME</span><b id="finishTime">00:00.000</b></div>
+              <div class="finish-results">
+                <div><span>BEST LAP</span><b id="finishBestLap">--:--.---</b></div>
+                <div><span>DRIFT SCORE</span><b id="finishDrift">0</b></div>
+              </div>
+              <button class="primary-cta" id="driveAgainButton" type="button">DRIVE AGAIN</button>
+              <button class="text-button" type="button" data-view-target="maps">EXPLORE MORE MAPS</button>
+            </div>
+          </div>
+
+          <div class="touch-controls" id="touchControls" aria-label="Touch driving controls">
+            <div class="touch-steer">
+              <button type="button" data-touch="left" aria-label="Steer left">‹</button>
+              <button type="button" data-touch="right" aria-label="Steer right">›</button>
+            </div>
+            <div class="touch-pedals">
+              <button type="button" data-touch="brake"><span>BRAKE</span></button>
+              <button class="throttle" type="button" data-touch="throttle"><span>GAS</span></button>
+            </div>
+          </div>
+
+          <button class="pause-button" id="pauseButton" type="button" aria-label="Pause game">
+            <svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg>
+          </button>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+      </section>
+
+      <section class="app-view garage-view" id="garageView" data-view="garage" aria-label="Vehicle garage">
+        <div class="garage-visual">
+          <canvas id="garageCanvas" aria-label="Customized car preview"></canvas>
+          <div class="garage-heading">
+            <div class="eyebrow"><span></span>VEHICLE BAY 01</div>
+            <h1>VORTEX <em>R</em></h1>
+            <p id="garageSubtitle">2026 // AWD // STREET SPEC</p>
+          </div>
+          <div class="car-angle-switcher" role="group" aria-label="Preview angle">
+            <button class="is-active" type="button" data-angle="front">01</button>
+            <button type="button" data-angle="side">02</button>
+            <button type="button" data-angle="top">03</button>
+          </div>
+          <div class="dyno-card">
+            <div><span>POWER</span><b id="garageHp">518 <small>HP</small></b></div>
+            <i></i>
+            <div><span>0–100 KM/H</span><b id="garageZero">3.7 <small>SEC</small></b></div>
+            <i></i>
+            <div><span>TOP SPEED</span><b id="garageTopSpeed">286 <small>KM/H</small></b></div>
+          </div>
+          <div class="garage-tip"><span>DRAG TO ORBIT</span><i></i><span>SCROLL TO ZOOM</span></div>
+        </div>
+
+        <aside class="customizer-panel">
+          <div class="customizer-head">
+            <div><span>CUSTOMIZATION</span><h2>BUILD YOUR MACHINE</h2></div>
+            <button class="reset-button" id="resetBuildButton" type="button" title="Reset build">
+              <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 6M4 11V5m0 6h6"/></svg>
+            </button>
+          </div>
+          <div class="customizer-tabs" role="tablist">
+            <button class="is-active" type="button" data-custom-tab="style">STYLE</button>
+            <button type="button" data-custom-tab="power">POWER</button>
+            <button type="button" data-custom-tab="handling">HANDLING</button>
+          </div>
+          <div class="customizer-content" id="customizerContent"></div>
+          <div class="performance-summary">
+            <div class="class-rating"><span>PERFORMANCE</span><b id="classRating">A <em>742</em></b></div>
+            <div class="summary-bars">
+              <div><span>SPEED</span><i><b id="speedStat"></b></i></div>
+              <div><span>ACCEL</span><i><b id="accelStat"></b></i></div>
+              <div><span>HANDLING</span><i><b id="handlingStat"></b></i></div>
+              <div><span>BRAKING</span><i><b id="brakingStat"></b></i></div>
+            </div>
+            <button class="apply-build" id="applyBuildButton" type="button"><span>APPLY BUILD</span><b>READY</b></button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="app-view maps-view" id="mapsView" data-view="maps" aria-label="Map selection">
+        <div class="maps-backdrop" aria-hidden="true"></div>
+        <div class="maps-scroll">
+          <div class="maps-header">
+            <div>
+              <div class="eyebrow"><span></span>WORLD TOUR // 10 LOCATIONS</div>
+              <h1>CHOOSE YOUR <em>ROAD.</em></h1>
+              <p>From neon boulevards to lunar dust. Every surface has its own grip, weather and rhythm.</p>
+            </div>
+            <div class="tour-progress">
+              <div><span>ROUTES DISCOVERED</span><b id="routesDiscovered">01 <small>/ 10</small></b></div>
+              <i><span id="discoveryBar"></span></i>
+            </div>
+          </div>
+          <div class="filter-row">
+            <div class="map-filters" role="group" aria-label="Filter maps">
+              <button class="is-active" type="button" data-filter="all">ALL ROUTES <span>10</span></button>
+              <button type="button" data-filter="city">CITY <span>3</span></button>
+              <button type="button" data-filter="nature">WILD <span>5</span></button>
+              <button type="button" data-filter="extreme">EXTREME <span>2</span></button>
+            </div>
+            <span class="map-tip">SELECT A CARD TO VIEW ROUTE</span>
+          </div>
+          <div class="map-grid" id="mapGrid"></div>
+          <footer class="maps-footer"><span>APEX DRIVE WORLD TOUR</span><i></i><span>10 UNIQUE SIMULATION ENVIRONMENTS</span></footer>
+        </div>
+
+        <aside class="map-detail" id="mapDetail" aria-hidden="true">
+          <button class="map-detail-close" id="mapDetailClose" type="button" aria-label="Close map details">×</button>
+          <span class="map-number" id="detailNumber">01</span>
+          <div class="detail-route-art"><canvas id="detailMapCanvas"></canvas></div>
+          <div class="detail-copy">
+            <div class="eyebrow" id="detailRegion">TOKYO // NIGHT</div>
+            <h2 id="detailName">METRO <em>PULSE</em></h2>
+            <p id="detailDescription">Thread the neon arteries of a city that never slows down.</p>
+            <div class="detail-tags" id="detailTags"></div>
+            <div class="detail-stats">
+              <div><span>ROUTE LENGTH</span><b id="detailLength">4.8 KM</b></div>
+              <div><span>SURFACE GRIP</span><b id="detailGrip">HIGH</b></div>
+              <div><span>DIFFICULTY</span><b id="detailDifficulty">03 / 05</b></div>
+              <div><span>PERSONAL BEST</span><b id="detailBest">--:--.---</b></div>
+            </div>
+            <button class="primary-cta" id="selectMapButton" type="button">SELECT &amp; DRIVE <span>→</span></button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
