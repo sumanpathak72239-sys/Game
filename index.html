@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Realistic Omni Car Game - Maruti Omni Simulator</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#00ff88">
+<meta name="description" content="Most Realistic Maruti Omni Driving Simulator - Free Download, Offline Playable, Chandni Chowk City">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none}
+body{font-family:'Rajdhani',sans-serif;background:#0a0a0a;overflow:hidden;color:white;touch-action:none}
+#gameContainer{position:relative;width:100vw;height:100vh}
+#canvas{display:block;width:100%;height:100%}
+#loadingScreen{position:absolute;inset:0;background:linear-gradient(135deg,#0f0f0f 0%,#1a1a1a 50%,#0f0f0f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;transition:opacity 0.8s}
+#loadingScreen.hidden{opacity:0;pointer-events:none}
+.omni-logo{width:120px;height:120px;background:linear-gradient(135deg,#fff,#ccc);border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron';font-weight:800;font-size:36px;color:#111;margin-bottom:20px;box-shadow:0 0 40px rgba(255,255,255,0.2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.loading-bar{width:300px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;margin-top:20px}
+.loading-progress{height:100%;background:linear-gradient(90deg,#00ff88,#00ccff);width:0%;transition:width 0.3s}
+.loading-text{margin-top:12px;font-size:14px;letter-spacing:2px;opacity:0.7}
+#ui{position:absolute;inset:0;pointer-events:none;z-index:10}
+.top-bar{position:absolute;top:0;left:0;right:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(0,0,0,0.8),transparent)}
+.logo-text{font-family:'Orbitron';font-weight:800;font-size:18px;letter-spacing:1px}
+.logo-text span{color:#00ff88}
+.top-actions{display:flex;gap:10px;pointer-events:auto}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);color:white;font-family:'Rajdhani';font-weight:700;letter-spacing:1px;font-size:13px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.btn:hover{background:rgba(255,255,255,0.15);transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#00ff88,#00ccff);color:#000;border:none;font-weight:800}
+.btn-primary:hover{box-shadow:0 0 20px rgba(0,255,136,0.4);transform:translateY(-1px) scale(1.02)}
+.speedo-cluster{position:absolute;bottom:20px;left:20px;display:flex;gap:16px;align-items:flex-end}
+.speedo{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at center,rgba(20,20,20,0.95),rgba(0,0,0,0.9));border:2px solid rgba(255,255,255,0.1);box-shadow:0 0 30px rgba(0,0,0,0.8),inset 0 0 20px rgba(0,0,0,0.5);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.speedo::before{content:'';position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(255,255,255,0.08)}
+.speed-value{font-family:'Orbitron';font-size:48px;font-weight:800;line-height:1;color:#fff;text-shadow:0 0 10px rgba(0,255,136,0.5)}
+.speed-unit{font-size:12px;letter-spacing:3px;opacity:0.6;margin-top:4px}
+.speedo-label{position:absolute;bottom:22px;font-size:10px;letter-spacing:2px;opacity:0.4}
+.rpm-bar{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:120px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.rpm-fill{height:100%;background:linear-gradient(90deg,#00ff88,#ffff00,#ff4444);width:30%;transition:width 0.1s}
+.gear-box{width:70px;height:90px;background:rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.gear-label{font-size:10px;letter-spacing:2px;opacity:0.5}
+.gear-value{font-family:'Orbitron';font-size:32px;font-weight:800;color:#00ff88}
+.indicators{display:flex;gap:8px;margin-top:8px}
+.ind{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.1);transition:all 0.2s}
+.ind.active{background:#00ff88;box-shadow:0 0 10px #00ff88;animation:blink 0.5s infinite}
+.ind.brake.active{background:#ff3333;box-shadow:0 0 10px #ff3333}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.right-panel{position:absolute;bottom:20px;right:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.controls-hint{background:rgba(0,0,0,0.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px 16px;min-width:210px}
+.hint-title{font-family:'Orbitron';font-size:11px;letter-spacing:2px;opacity:0.6;margin-bottom:10px;display:flex;justify-content:space-between}
+.hint-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.hint-row:last-child{border:none}
+.key{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-bottom-width:2px;padding:2px 6px;border-radius:4px;font-size:10px;font-family:'Orbitron';min-width:22px;text-align:center}
+.mini-map{width:160px;height:160px;background:rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;position:relative}
+#mapCanvas{width:100%;height:100%}
+.mobile-controls{position:absolute;inset:0;display:none;pointer-events:none;z-index:20}
+@media(max-width:900px){
+  .mobile-controls{display:block}
+  .speedo{width:130px;height:130px}
+  .speed-value{font-size:32px}
+  .controls-hint{display:none}
+  .top-bar{padding:10px 12px}
+  .btn{padding:8px 12px;font-size:11px}
+}
+.steering-wheel{position:absolute;bottom:20px;left:20px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.08),rgba(0,0,0,0.5));border:2px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px);pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center}
+.steering-wheel::after{content:'◍';font-size:40px;opacity:0.3}
+.pedals{position:absolute;bottom:20px;right:20px;display:flex;gap:12px;pointer-events:auto}
+.pedal{width:70px;height:110px;border-radius:12px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;gap:8px;transition:all 0.1s}
+.pedal:active,.pedal.pressed{background:rgba(0,255,136,0.2);border-color:#00ff88;transform:scale(0.95)}
+.pedal.brake:active,.pedal.brake.pressed{background:rgba(255,50,50,0.2);border-color:#ff3333}
+.pedal-icon{font-size:20px}
+.pedal-label{font-size:10px;letter-spacing:1px;opacity:0.7}
+#downloadModal{position:absolute;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(20px);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#downloadModal.active{display:flex}
+.modal-box{background:linear-gradient(135deg,#1a1a1a,#0f0f0f);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:30px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.8)}
+.modal-title{font-family:'Orbitron';font-size:22px;font-weight:800;margin-bottom:8px}
+.modal-desc{opacity:0.7;font-size:14px;line-height:1.6;margin-bottom:24px}
+.download-options{display:flex;flex-direction:column;gap:12px}
+.download-option{padding:16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.2s;pointer-events:auto;text-decoration:none;color:white}
+.download-option:hover{background:rgba(255,255,255,0.08);border-color:rgba(0,255,136,0.3);transform:translateY(-2px)}
+.download-icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#00ff88,#00ccff);display:flex;align-items:center;justify-content:center;font-size:20px;color:#000;font-weight:800}
+.download-info{flex:1}
+.download-name{font-weight:700;font-size:14px}
+.download-meta{font-size:11px;opacity:0.5;margin-top:2px}
+.close-modal{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto}
+.damage-bar{position:absolute;top:80px;left:20px;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:160px}
+.damage-label{font-size:10px;letter-spacing:1px;opacity:0.6}
+.damage-fill{height:4px;background:linear-gradient(90deg,#00ff88,#ffaa00,#ff3333);border-radius:2px;transition:width 0.3s}
+.nitro{position:absolute;bottom:220px;left:20px;display:flex;gap:4px}
+.nitro-bar{width:6px;height:24px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
+.nitro-bar .fill{width:100%;background:#00ccff;transition:height 0.2s}
+</style>
+</head>
+<body>
+<div id="gameContainer">
+  <canvas id="canvas"></canvas>
+  
+  <div id="loadingScreen">
+    <div class="omni-logo">OMNI</div>
+    <div style="font-family:'Orbitron';font-weight:800;letter-spacing:4px;font-size:14px;">MARUTI OMNI SIMULATOR</div>
+    <div style="opacity:0.5;font-size:12px;letter-spacing:2px;margin-top:6px;">REALISTIC EDITION • 2026</div>
+    <div class="loading-bar"><div class="loading-progress" id="loadProgress"></div></div>
+    <div class="loading-text" id="loadText">LOADING ASSETS...</div>
+  </div>
+
+  <div id="ui">
+    <div class="top-bar">
+      <div class="logo-text">OMNI<span>•</span>SIM</div>
+      <div class="top-actions">
+        <button class="btn" id="cameraBtn">📷 CAMERA (C)</button>
+        <button class="btn" id="resetBtn">↺ RESET (R)</button>
+        <button class="btn btn-primary" id="downloadBtn">⬇ DOWNLOAD GAME</button>
+      </div>
+    </div>
+
+    <div class="damage-bar">
+      <div>
+        <div class="damage-label">ENGINE HEALTH</div>
+        <div style="width:100px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;margin-top:4px;overflow:hidden">
+          <div class="damage-fill" id="healthFill" style="width:100%;height:100%"></div>
+        </div>
+      </div>
+      <div style="font-family:'Orbitron';font-size:12px" id="healthText">100%</div>
+    </div>
+
+    <div class="speedo-cluster">
+      <div class="speedo">
+        <div class="rpm-bar"><div class="rpm-fill" id="rpmFill"></div></div>
+        <div class="speed-value" id="speedValue">0</div>
+        <div class="speed-unit">KM/H</div>
+        <div class="speedo-label" id="odoValue">0000.0 KM</div>
+        <div class="indicators">
+          <div class="ind" id="leftInd"></div>
+          <div class="ind brake" id="brakeInd"></div>
+          <div class="ind" id="rightInd"></div>
+        </div>
+      </div>
+      <div class="gear-box">
+        <div class="gear-label">GEAR</div>
+        <div class="gear-value" id="gearValue">N</div>
+        <div style="font-size:10px;opacity:0.5;margin-top:4px" id="fuelValue">FUEL 78%</div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="controls-hint">
+        <div class="hint-title"><span>CONTROLS</span><span style="opacity:0.5">⌨</span></div>
+        <div class="hint-row"><span>Accelerate / Brake</span><span><span class="key">W</span> <span class="key">S</span></span></div>
+        <div class="hint-row"><span>Steer Left / Right</span><span><span class="key">A</span> <span class="key">D</span></span></div>
+        <div class="hint-row"><span>Handbrake</span><span><span class="key">SPACE</span></span></div>
+        <div class="hint-row"><span>Horn</span><span><span class="key">H</span></span></div>
+        <div class="hint-row"><span>Headlights</span><span><span class="key">L</span></span></div>
+        <div class="hint-row"><span>Indicators</span><span><span class="key">Q</span> <span class="key">E</span></span></div>
+        <div class="hint-row"><span>Camera</span><span><span class="key">C</span></span></div>
+      </div>
+      <div class="mini-map">
+        <canvas id="mapCanvas" width="160" height="160"></canvas>
+        <div style="position:absolute;top:6px;left:8px;font-size:9px;letter-spacing:1px;opacity:0.6;font-family:'Orbitron'">MAP • CHANDNI CHOWK</div>
+      </div>
+    </div>
+
+    <div class="mobile-controls">
+      <div class="steering-wheel" id="steerWheel"></div>
+      <div class="pedals">
+        <div class="pedal brake" id="brakePedal"><span class="pedal-icon">⎙</span><span class="pedal-label">BRAKE</span></div>
+        <div class="pedal" id="accelPedal"><span class="pedal-icon">⚡</span><span class="pedal-label">ACCEL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="downloadModal">
+    <div class="close-modal" id="closeModal">✕</div>
+    <div class="modal-box">
+      <div class="modal-title">Download Omni Game</div>
+      <div class="modal-desc">Realistic Maruti Omni Simulator ko apne device pe download karo. Offline khelo, bina internet ke. 3 versions available hain:</div>
+      <div class="download-options">
+        <a class="download-option" id="dlZip" href="#" download>
+          <div class="download-icon">ZIP</div>
+          <div class="download-info"><div class="download-name">Full Game (ZIP) - Recommended</div><div class="download-meta">~4.2 MB • Windows / Android / PC • Offline Playable</div></div>
+          <div>⬇</div>
+        </a>
+        <a class="download-option" id="dlHtml" href="#" download>
+          <div class="download-icon" style="background:linear-gradient(135deg,#ffaa00,#ff6600)">HTML</div>
+          <div class="download-info"><div class="download-name">Single File Offline (HTML)</div><div class="download-meta">~1.8 MB • Browser me direct open karo</div></div>
+          <div>⬇</div>
+        </a>
+        <a class="download-option" id="dlApkInfo" href="#">
+          <div class="download-icon" style="background:linear-gradient(135deg,#00ff88,#00aa66)">PWA</div>
+          <div class="download-info"><div class="download-name">Install as App (Android / iOS)</div><div class="download-meta">Add to Home Screen • App jaise chalega</div></div>
+          <div>↗</div>
+        </a>
+      </div>
+      <div style="margin-top:20px;padding:12px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.15);border-radius:8px;font-size:12px;line-height:1.5">
+        <strong style="color:#00ff88">💡 Tip:</strong> ZIP download karke extract karo, fir <code>index.html</code> ko browser me open karo. Ya Android pe Chrome me "Add to Home Screen" karo for best experience.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
