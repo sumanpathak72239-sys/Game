@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Omni Drive — 3D Mini-Van Adventure</title>
+<meta name="description" content="Omni Drive — drive a boxy mini van through Indian roads, traffic, chai stalls and night highways. 10 levels of touch-screen driving fun.">
+<meta name="theme-color" content="#14213d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="tb-left">
+        <div class="pill" id="healthPill"><span id="healthHearts">❤️❤️❤️</span></div>
+        <div class="pill"><span class="pill-label">LVL</span> <span id="levelNum">1/10</span></div>
+        <div class="pill coin-pill"><span>🪙</span> <span id="coinNum">0</span></div>
+        <div class="pill"><span>🏁</span> <span id="cpNum">0/3</span></div>
+      </div>
+      <div class="tb-right">
+        <div class="pill"><span id="speedNum">0</span><span class="unit">km/h</span></div>
+        <button class="hbtn" id="btnGearHud" title="Gear">D</button>
+        <button class="hbtn" id="btnMute" title="Sound">🔊</button>
+        <button class="hbtn" id="btnRestartHud" title="Restart level">↻</button>
+        <button class="hbtn" id="btnPause" title="Pause">⏸</button>
+      </div>
+    </div>
+    <div id="progress"><div id="progressFill"></div><span id="progressVan">🚐</span></div>
+
+    <!-- touch controls -->
+    <div id="ctlL">
+      <button id="btnLeft" class="ctl" aria-label="Steer left">◀</button>
+      <button id="btnRight" class="ctl" aria-label="Steer right">▶</button>
+    </div>
+    <div id="ctlR">
+      <button id="btnHorn" class="ctl small" aria-label="Horn">📢</button>
+      <button id="btnGear" class="ctl small" aria-label="Toggle reverse gear"><span id="gearLabel">D</span></button>
+      <button id="btnBrake" class="ctl" aria-label="Brake">▼<span class="ctl-sub">BRAKE</span></button>
+      <button id="btnAccel" class="ctl" aria-label="Accelerate">▲<span class="ctl-sub">GAS</span></button>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="toast"></div>
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="screenStart" class="screen">
+    <div class="panel">
+      <div class="tricolor"></div>
+      <h1 class="title">OMNI <span>DRIVE</span></h1>
+      <p class="tagline">A desi box-van road trip 🚐💥</p>
+      <p class="bank-line">🪙 Coin bank: <b id="bankNum">0</b></p>
+      <button class="big-btn" id="btnStart">START DRIVING</button>
+      <div class="levels-label">SELECT LEVEL</div>
+      <div id="levelChips"></div>
+      <div class="help">
+        <div class="help-row"><span>◀ ▶</span> steer</div>
+        <div class="help-row"><span>▲</span> gas &nbsp;<span>▼</span> brake &nbsp;<span>D/R</span> reverse</div>
+        <div class="help-row"><span>📢</span> horn &nbsp;·&nbsp; collect 🪙 &nbsp;·&nbsp; pass 🏁 checkpoints</div>
+        <div class="help-row dim">Keyboard: ◀▶ steer · ↑ gas · ↓ brake · G gear · Space horn · P pause</div>
+      </div>
+      <p class="credit">Avoid traffic — bumps cost hearts! Best played in landscape 📱</p>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE SCREEN ============ -->
+  <div id="screenPause" class="screen hidden">
+    <div class="panel">
+      <h2>⏸ PAUSED</h2>
+      <p id="pauseStats" class="stat-line"></p>
+      <button class="big-btn" id="btnResume">▶ RESUME</button>
+      <button class="mid-btn" id="btnRestartPause">↻ RESTART LEVEL</button>
+      <button class="mid-btn dim2" id="btnQuitPause">🏁 GARAGE</button>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER SCREEN ============ -->
+  <div id="screenOver" class="screen hidden">
+    <div class="panel">
+      <h2 class="crash">💥 CRASHED!</h2>
+      <p id="overReason" class="stat-line"></p>
+      <p class="stat-line">🪙 Coins collected: <b id="overCoins">0</b></p>
+      <button class="big-btn" id="btnRetry">↻ TRY AGAIN</button>
+      <button class="mid-btn dim2" id="btnQuitOver">🏁 GARAGE</button>
+    </div>
+  </div>
+
+  <!-- ============ LEVEL COMPLETE SCREEN ============ -->
+  <div id="screenDone" class="screen hidden">
+    <div class="panel">
+      <h2 class="win">🎉 LEVEL COMPLETE!</h2>
+      <p id="doneStats" class="stat-line"></p>
+      <p class="stat-line">🪙 Coins collected: <b id="doneCoins">0</b> <span id="doneBest" class="dim"></span></p>
+      <button class="big-btn" id="btnNext">NEXT LEVEL ➜</button>
+      <button class="mid-btn" id="btnReplayDone">↻ REPLAY</button>
+      <button class="mid-btn dim2" id="btnQuitDone">🏁 GARAGE</button>
+    </div>
+  </div>
+
+  <div id="rotateHint" class="hidden">📱 Landscape gives a wider road…</div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/BufferGeometryUtils.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
